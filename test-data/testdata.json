@@ -1,0 +1,11 @@
+
+{
+  "validUser": {
+    "email": "your_test_email@example.com",
+    "password": "your_test_password"
+  },
+  "invalidUser": {
+    "email": "invalid@example.com",
+    "password": "wrongpassword"
+  }
+}
