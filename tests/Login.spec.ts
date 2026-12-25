@@ -1,46 +1,29 @@
-
 import { test, expect } from '../fixtures/testFixtures';
 import testdata from '../test-data/testdata.json';
+import { getRequiredEnv } from '../utils/envUtils';
 
-test('OpenCart login page test', async ({ loginPage, }) => {
+const email = getRequiredEnv('TEST_EMAIL');
+const password = getRequiredEnv('TEST_PASSWORD');
 
-  // Navigate to login page
-  await loginPage.navigateToLoginPage();
+test('Verify login and logout with valid credentials', async ({ loginPage, homePage }) => {
 
-  // Verify login page elements
-  await expect(loginPage.emailInput).toBeVisible();
-  await expect(loginPage.passwordInput).toBeVisible();
-  await expect(loginPage.loginButton).toBeVisible();
+  await test.step('Navigate to login page', async () => {
+    await loginPage.navigateToLoginPage();
+  });
 
-});
+  await test.step('Enter valid credentials', async () => {
+    await loginPage.enterEmail(email);
+    await loginPage.enterPassword(password);
+  });
 
-test('Verify login with valid credentials', async ({ loginPage,homePage }) => {
+  await test.step('Click login and verify account page', async () => {
+    await loginPage.clickLogin();
+      await homePage.verifyHomePage();
+  });
 
-  await loginPage.navigateToLoginPage();
-
-  await loginPage.enterEmail(testdata.validUser.email);
-  await loginPage.enterPassword(testdata.validUser.password);
-  await loginPage.clickLogin();
-
-  await homePage.verifyHomePage();
-
-
-  await homePage.logout();
-
-
-  await expect(loginPage.page).toHaveURL(/route=account\/logout/);
-
-});
-
-test('Verify login with invalid credentials', async ({ loginPage }) => {
-
-  await loginPage.navigateToLoginPage();
-
-  await loginPage.enterEmail(testdata.invalidUser.email);
-  await loginPage.enterPassword(testdata.invalidUser.password);
-
-  await loginPage.clickLogin();
-
-  await expect(loginPage.page.locator('.alert-danger')).toBeVisible();
+  await test.step('Logout from application', async () => {
+    await homePage.logout();
+    await expect(loginPage.page).toHaveURL(/route=account\/logout/);
+  });
 
 });

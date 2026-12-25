@@ -1,0 +1,37 @@
+{
+  "bookingData": [
+    {
+      "firstname": "Abhishek",
+      "lastname": "Test",
+      "totalprice": 1500,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-01-01",
+        "checkout": "2026-01-05"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    {
+      "firstname": "Rahul",
+      "lastname": "Kumar",
+      "totalprice": 2000,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-02-01",
+        "checkout": "2026-02-05"
+      },
+      "additionalneeds": "Lunch"
+    },
+    {
+      "firstname": "John",
+      "lastname": "Smith",
+      "totalprice": 2500,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-01",
+        "checkout": "2026-03-05"
+      },
+      "additionalneeds": "Dinner"
+    }
+  ]
+}
