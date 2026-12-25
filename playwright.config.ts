@@ -1,12 +1,12 @@
-
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: '.',
 
   // Run tests in parallel
   fullyParallel: true,
-
+  workers: 2,
   // Fail the build if test.only is accidentally committed
   forbidOnly: !!process.env.CI,
 
@@ -14,7 +14,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
 
   // Number of parallel workers
-  workers: process.env.CI ? 2 : undefined,
+  
 
   // Reporter configuration
   reporter: [
@@ -25,7 +25,7 @@ export default defineConfig({
   // Common settings for all tests
   use: {
     baseURL: 'https://naveenautomationlabs.com',
-    headless: true,
+    headless: false,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
@@ -34,11 +34,19 @@ export default defineConfig({
   },
 
   // Browser configuration
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], 
-      channel: 'chrome'}
+projects: [
+  {
+    name: 'setup',
+    testMatch: /auth\.setup\.ts/
+  },
+  {
+    name: 'chromium',
+    dependencies: ['setup'],
+    use: {
+      ...devices['Desktop Chrome'],
+      channel: 'chrome',
+      storageState: 'playwright/.auth/user.json'
     }
-  ]
+  }
+]
 });
