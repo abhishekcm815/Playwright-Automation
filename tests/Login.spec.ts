@@ -2,6 +2,13 @@ import { test, expect } from '../fixtures/testFixtures';
 import testdata from '../test-data/testdata.json';
 import { getRequiredEnv } from '../utils/envUtils';
 
+test.use({
+  storageState: {
+    cookies: [],
+    origins: []
+  }
+});
+
 const email = getRequiredEnv('TEST_EMAIL');
 const password = getRequiredEnv('TEST_PASSWORD');
 

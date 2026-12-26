@@ -1,6 +1,7 @@
 
 import { Page, Locator } from '@playwright/test';
 
+
 export class LoginPage {
 
   readonly page: Page;
@@ -20,8 +21,13 @@ export class LoginPage {
     await this.page.goto(
       '/opencart/index.php?route=account/login'
     );
-  }
 
+      await this.emailInput.waitFor({
+    state: 'visible',
+    timeout: 15000
+  });
+}
+  
   async enterEmail(email: string) {
     await this.emailInput.fill(email);
   }
