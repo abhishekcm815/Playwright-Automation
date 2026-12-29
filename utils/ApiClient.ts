@@ -1,7 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
   import { getRequiredEnv } from './envUtils';
   import { logApiRequest, logApiResponse } from './apiLogger';
-  import { testConfig } from '../config/testConfig';
+  import { testConfig } from '../config/testconfig';
 export class apiClient {
   readonly request: APIRequestContext;
 

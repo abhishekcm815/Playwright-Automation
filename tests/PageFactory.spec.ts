@@ -1,6 +1,6 @@
 
 import { test, expect } from '@playwright/test';
-import { PageFactory } from '../utils/PageFactory';
+import { pageFactory } from '../utils/PageFactory';
 
 test.use({
   storageState: {
@@ -11,7 +11,7 @@ test.use({
 
 test('Verify Page Factory pattern', async ({ page }) => {
 
-  const loginPage = PageFactory.getLoginPage(page);
+  const loginPage = pageFactory.getLoginPage(page);
 
   await loginPage.navigateToLoginPage();
 
