@@ -1,6 +1,6 @@
 import { APIResponse, expect } from '@playwright/test';
 
-export class ApiAssertions {
+export class apiAssertions {
 
   static async verifyStatusCode(
     response: APIResponse,
