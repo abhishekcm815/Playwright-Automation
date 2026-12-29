@@ -1,10 +1,11 @@
 import { APIRequestContext } from '@playwright/test';
   import { getRequiredEnv } from './envUtils';
   import { logApiRequest, logApiResponse } from './apiLogger';
+  import { testConfig } from '../config/testConfig';
 export class ApiClient {
   readonly request: APIRequestContext;
 
-  readonly baseURL = 'https://restful-booker.herokuapp.com';
+  readonly baseURL = testConfig.apiBaseURL;
 
   constructor(request: APIRequestContext) {
     this.request = request;
