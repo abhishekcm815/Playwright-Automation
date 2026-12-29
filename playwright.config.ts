@@ -1,19 +1,31 @@
 import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
+import { testConfig } from './config/testconfig';
 
 export default defineConfig({
   testDir: '.',
+    timeout: testConfig.timeout,
+
+  retries: testConfig.retries,
+
+  workers: testConfig.workers,
+
+  use: {
+    baseURL: testConfig.baseURL,
+    actionTimeout: testConfig.timeout,
+    navigationTimeout: testConfig.navigationTimeout,
+    headless: true,
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure'
+  },
 
   // Run tests in parallel
   fullyParallel: true,
-  workers: 2,
+  
   // Fail the build if test.only is accidentally committed
   forbidOnly: !!process.env.CI,
 
-  // Retry failed tests in CI
-  retries: process.env.CI ? 2 : 0,
-
-  // Number of parallel workers
   
 
   // Reporter configuration
@@ -25,18 +37,6 @@ reporter: [
   }]
 ],
 
-  // Common settings for all tests
-  use: {
-    baseURL: 'https://naveenautomationlabs.com',
-    headless: true,
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    trace: 'retain-on-failure',
-    actionTimeout: 10000,
-    navigationTimeout: 30000
-  },
-
-  // Browser configuration
 projects: [
   {
     name: 'setup',
