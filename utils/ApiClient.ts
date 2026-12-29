@@ -2,7 +2,7 @@ import { APIRequestContext } from '@playwright/test';
   import { getRequiredEnv } from './envUtils';
   import { logApiRequest, logApiResponse } from './apiLogger';
   import { testConfig } from '../config/testConfig';
-export class ApiClient {
+export class apiClient {
   readonly request: APIRequestContext;
 
   readonly baseURL = testConfig.apiBaseURL;

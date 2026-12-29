@@ -4,7 +4,7 @@ import { Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 
-export class PageFactory {
+export class pageFactory {
 
   static getLoginPage(page: Page): LoginPage {
     return new LoginPage(page);
