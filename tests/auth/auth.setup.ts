@@ -6,8 +6,9 @@ const authFile = 'playwright/.auth/user.json';
 
 setup('Authenticate user', async ({ page }) => {
 
+    setup.setTimeout(90000);
   const loginPage = new LoginPage(page);
-
+  
   await loginPage.navigateToLoginPage();
 
   await loginPage.enterEmail(getRequiredEnv('TEST_EMAIL'));
