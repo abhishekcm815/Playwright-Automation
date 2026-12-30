@@ -17,15 +17,20 @@ export class LoginPage {
     this.loginButton = page.locator('input[value="Login"]');
   }
 
-  async navigateToLoginPage() {
+
+async navigateToLoginPage() {
     await this.page.goto(
-      '/opencart/index.php?route=account/login'
+        '/opencart/index.php?route=account/login',
+        {
+            waitUntil: 'domcontentloaded',
+            timeout: 60000
+        }
     );
 
-      await this.emailInput.waitFor({
-    state: 'visible',
-    timeout: 15000
-  });
+    await this.page.locator('#input-email').waitFor({
+        state: 'visible',
+        timeout: 15000
+    });
 }
   
   async enterEmail(email: string) {
