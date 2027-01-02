@@ -15,17 +15,14 @@ test('Verify UI and API fixtures', async ({
   api
 }) => {
 
-  // UI fixture
+
   await loginPage.navigateToLoginPage();
-
+  await loginPage.enterEmail(process.env.TEST_EMAIL!);
+  await loginPage.enterPassword(process.env.TEST_PASSWORD!);
+  await loginPage.clickLogin();
+  await expect(page).toHaveURL(/route=account\/account/);
   await homePage.verifyHomePage();
-
-  // API fixture
   const response = await api.get('/booking');
-
   expect(response.status()).toBe(200);
-
-  // Log API response
   console.log('API Status:', response.status());
-
 });

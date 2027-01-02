@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { apiClient } from '../utils/ApiClient';
+import { apiClient } from '../utils/apiClient';
 
 type ApiFixtures = {
   api: apiClient;

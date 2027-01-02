@@ -3,7 +3,7 @@ import { test as base, expect } from '@playwright/test';
 
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
-import { apiClient } from '../utils/ApiClient';
+import { apiClient } from '../utils/apiClient';
 
 type FrameworkFixtures = {
   loginPage: LoginPage;
