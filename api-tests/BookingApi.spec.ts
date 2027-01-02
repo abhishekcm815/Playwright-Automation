@@ -4,18 +4,21 @@ import { ApiClient } from '../utils/ApiClient';
 import bookingData from '../test-data/bookingData.json';
 import Ajv from 'ajv';
 import { bookingSchema } from '../schemas/bookingSchema';
-import { ApiAssertions } from '../utils/apiAssertions';
+import { apiAssertions } from '../utils/apiAssertions';
+import { Booking } from '../types/booking.types';
 
 const ajv = new Ajv();
+const booking: Booking = bookingData.bookingData[0];
+
 
   // Initialize reusable API client
 test('Verify GET booking API', async ({ api }) => {
 
   const getResponse = await api.get('/booking');
 
-  await ApiAssertions.verifyStatusCode(getResponse, 200);
+  await apiAssertions.verifyStatusCode(getResponse, 200);
 
-  await ApiAssertions.verifyHeader(
+  await apiAssertions.verifyHeader(
     getResponse,
     'content-type',
     'application/json'
