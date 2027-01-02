@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures/apiFixtures';
 import { request } from 'http';
-import { apiClient } from '../utils/apiClient';
+import { ApiClient } from '../utils/ApiClient';
 import bookingData from '../test-data/bookingData.json';
 import Ajv from 'ajv';
 import { bookingSchema } from '../schemas/bookingSchema';

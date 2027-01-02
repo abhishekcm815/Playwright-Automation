@@ -1,16 +1,16 @@
 import { test as base, expect } from '@playwright/test';
-import { apiClient } from '../utils/apiClient';
+import { ApiClient } from '../utils/ApiClient';
 
 type ApiFixtures = {
-  api: apiClient;
+  api: ApiClient;
   authToken: string;
 };
 
 export const test = base.extend<ApiFixtures>({
-  api: async ({ request }, use) => {
-    const ApiClient = new apiClient(request);
-    await use(ApiClient);
-  },
+api: async ({ request }, use) => {
+  const client = new ApiClient(request);
+  await use(client);
+},
 
   authToken: async ({ api }, use) => {
     const token = await api.getAuthToken();

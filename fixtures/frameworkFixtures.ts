@@ -3,12 +3,12 @@ import { test as base, expect } from '@playwright/test';
 
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
-import { apiClient } from '../utils/apiClient';
+import { ApiClient } from '../utils/ApiClient';
 
 type FrameworkFixtures = {
   loginPage: LoginPage;
   homePage: HomePage;
-  api: apiClient;
+  api: ApiClient;
   authToken: string;
 };
 
@@ -26,11 +26,10 @@ export const test = base.extend<FrameworkFixtures>({
   },
 
   // API fixture
-  api: async ({ request }, use) => {
-    const ApiClient = new apiClient(request);
-    await use(ApiClient);
-  },
-
+api: async ({ request }, use) => {
+  const client = new ApiClient(request);
+  await use(client);
+},
   // Authentication fixture
   authToken: async ({ api }, use) => {
     const token = await api.getAuthToken();
